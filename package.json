@@ -1,0 +1,8 @@
+{
+  "name": "home-tour",
+  "private": true,
+  "description": "Tooling for the Home Tour Creator browser checks",
+  "devDependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

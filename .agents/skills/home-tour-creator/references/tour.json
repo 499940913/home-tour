@@ -1,0 +1,63 @@
+{
+  "title": "窗边工作室",
+  "model": "room.blend",
+  "stations": [
+    {
+      "id": "entry",
+      "label": "入口",
+      "room": "study",
+      "at": [
+        2400,
+        3600,
+        1460
+      ],
+      "yaw": 0,
+      "pitch": -6,
+      "hfov": 84,
+      "links": [
+        "desk"
+      ]
+    },
+    {
+      "id": "desk",
+      "label": "窗边",
+      "room": "study",
+      "at": [
+        2750,
+        1220,
+        1460
+      ],
+      "yaw": 175,
+      "pitch": -10,
+      "hfov": 78,
+      "links": [
+        "entry"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "day",
+      "frame": 1,
+      "label": "日间 · 关灯"
+    },
+    {
+      "id": "lit",
+      "frame": 2,
+      "label": "日间 · 开灯"
+    }
+  ],
+  "services": [
+    {
+      "at": [
+        4850,
+        2500,
+        400
+      ],
+      "station": "desk",
+      "label": "预留点 A",
+      "detail": "标高 400 mm · 样例"
+    }
+  ],
+  "plan": "shell.json"
+}

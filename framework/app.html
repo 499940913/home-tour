@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#211f1b">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>全屋漫游 · 08 客厅</title>
+<style>/*CSS*/</style>
+</head>
+<body class="starting" data-mode="pano" data-sheet="" data-compare="false">
+<main id="home" aria-label="全屋漫游">
+  <div id="space" aria-label="环视与行走" tabindex="0">
+    <img id="preview" alt="" draggable="false">
+    <canvas id="world" aria-label="全屋三维场景"></canvas>
+    <div id="tags"></div>
+    <div id="reservePin" hidden aria-hidden="true"></div>
+    <div id="joystick"><div id="nub"></div></div>
+  </div>
+  <section id="stills" aria-label="实景渲染图" hidden>
+    <div id="compareArea">
+      <div class="pane" id="before" hidden><div class="panZoom"></div><div class="label"></div></div>
+      <div class="pane" id="after"><div class="panZoom"></div><div class="label"></div></div>
+    </div>
+    <button id="prevStill" class="dark square"></button>
+    <button id="nextStill" class="dark square"></button>
+  </section>
+  <section id="services" aria-label="水电图" hidden></section>
+  <div class="fade edgeTop"></div><div class="fade edgeBottom"></div>
+  <header id="top">
+    <button id="title" aria-label="选择房间和视点">
+      <b id="number" class="framed">08</b>
+      <span class="who"><small id="subTitle">全屋漫游</small><strong id="roomTitle">客厅</strong></span>
+    </button>
+    <nav class="dark" id="modes" aria-label="浏览模式"></nav>
+    <div class="group endGroup">
+      <nav id="palette" class="dark" aria-label="配色"></nav>
+      <button id="pickStyle" class="dark"></button>
+      <button id="plan" class="dark"></button>
+      <button id="full" class="dark square"></button>
+    </div>
+  </header>
+  <div id="sheetHot" aria-hidden="true"></div>
+  <div class="dark" id="stillTools" aria-label="渲染图选项" hidden>
+   <button id="compare" role="switch" aria-checked="false"><span class="toggle"></span><span id="compareText">开启比对</span></button>
+   <button id="orient" hidden></button>
+   <button id="archives"></button>
+  </div>
+  <div id="quick" hidden></div>
+  <div class="dark" role="group" id="reserveTools" aria-label="点位投影" hidden></div>
+  <nav id="lens" class="dark" aria-label="视角操作">
+   <button id="zoomIn"></button><button id="zoomOut"></button><button id="recenter"></button><button id="measureLens"></button>
+  </nav>
+  <div id="bottom">
+    <div id="moment" class="dark" hidden></div>
+    <div id="bar">
+      <div class="dark" id="mainActions">
+       <button id="spots" aria-expanded="true"></button>
+       <button id="design"></button>
+       <button id="dayOpen" aria-expanded="false"></button>
+       <button id="houseLight" role="switch" aria-checked="true"></button>
+       <button id="more"></button>
+      </div>
+      <div id="timeline" class="dark" hidden>
+        <button id="weather"></button><button id="jumpHour"></button><button id="play"></button>
+        <div class="timeRow"><span>08</span><div class="timeWrap"><i class="timeMarks" aria-hidden="true"></i><input id="time" aria-label="白天、黄昏与夜晚时刻" type="range" value="4" min="0" max="11" step="1"></div><span>20</span></div>
+        <button id="readout"></button><button id="solarInfo"></button>
+      </div>
+      <div class="group smallGroup">
+       <button id="method" class="dark"></button>
+       <nav class="dark" aria-label="画面工具"><button id="pin"></button><button id="save"></button><button id="clean"></button></nav>
+      </div>
+    </div>
+    <nav id="strip" aria-label="按场景切换">
+      <button class="dark square" id="railPrev"></button><div id="film"></div><button class="dark square" id="railNext"></button>
+    </nav>
+  </div>
+  <button id="return" class="dark" hidden></button>
+  <div id="waiting" class="dark" role="status" aria-live="polite" hidden><i></i><span id="waitText">载入客厅</span></div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="problem" role="alert" hidden></div>
+</main>
+<div id="backdrop" hidden></div>
+<aside id="sheet" aria-labelledby="sheetTitle" role="dialog" aria-modal="true" hidden>
+ <header id="sheetHeader"><button type="button" id="allParts" aria-label="返回全部开合选项" hidden>全部</button><h2 id="sheetTitle"></h2><button id="sheetClose"></button></header>
+ <div id="sheetBody"></div>
+</aside>
+<noscript>请在支持 JavaScript 的浏览器中打开此页面。</noscript>
+<script>/*THREE*/</script>
+<!--ASSETS-->
+<script>/*APP*/</script>
+</body>
+</html>

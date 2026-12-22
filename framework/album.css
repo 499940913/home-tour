@@ -1,0 +1,127 @@
+/* The reader and the plan share controls, font, touch spacing and layer colours. */
+#svcAlbum,.plateEntry{color:#fffaf2;background:#62422f;flex:none}
+#svcAlbum{margin-left:auto}
+.plateEntry{margin-left:auto;min-height:32px;font-size:12px;padding:0 9px}
+.svcTitle .svcDismiss{flex:none;margin-left:0}
+.svcTitle strong{flex:1;min-width:0}
+#bookReader{position:fixed;inset:0;margin:0;background:#eeeae3;color:var(--ink);width:100%;height:100%;max-height:100%;max-width:100%;overflow:hidden;border:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);--book-line:1px solid #2720151c;--paper:#f9f8f4;--head:#fdfbf9}
+#bookReader[open]{display:grid;grid-template-columns:clamp(225px,20vw,328px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head head" "nav desk" "nav foot"}
+#bookReader::backdrop{background:#27231f}
+#bookReader button{color:inherit}
+#bookReader button:focus-visible{outline-offset:-2px}
+#bookTop{grid-area:head;display:flex;align-items:center;gap:16px;border-bottom:var(--book-line);background:var(--head);padding:9px 16px;font-size:15px}
+#bookTitle{font-weight:660;font-size:18px;white-space:nowrap;letter-spacing:.03em}
+#bookLabel{min-width:0;display:flex;align-items:center;gap:12px;margin-right:auto}
+#bookHeading{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:520}
+#bookCategory{white-space:nowrap;color:var(--muted);font-size:12px;border-left:var(--book-line);padding-left:16px}
+.bookTurn,#bookScale{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:13px;font-weight:560}
+#bookPage{min-width:60px;text-align:center}
+#bookReader :is(#bookTop,#bookScale) button{padding:0 8px;min-width:38px}
+#bookClose{background:#ede9e3}
+#bookToggle,#bookShade{display:none}
+#bookDirectory{grid-area:nav;display:flex;flex-direction:column;min-height:0;min-width:0;border-right:var(--book-line);background:var(--paper);padding:14px 10px 6px}
+#bookDirectory label{display:flex;align-items:center;background:#edeae4;color:var(--muted);gap:6px;padding:9px 12px;border-radius:10px;font-size:14px;margin:0 4px 8px}
+#bookFind{width:100%;min-width:0;border:none;padding:0;background:transparent;color:var(--ink);min-height:24px}
+#bookFind:focus{outline:none}
+#bookDirectory label:focus-within{box-shadow:inset 0 0 0 2px #c49872}
+#bookList{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 3px 24px}
+#bookList h3{display:flex;align-items:center;gap:10px;color:#746658;margin:19px 7px 6px;font-size:12px;font-weight:540}
+#bookList h3::after{content:'';flex:1;border-bottom:var(--book-line)}
+#bookList p{margin:10px;font-size:13px;color:var(--muted);line-height:1.6}
+#bookList button{display:flex;width:100%;padding:9px;gap:9px;white-space:normal;text-align:left;align-items:baseline;justify-content:flex-start;line-height:1.5;font-weight:480;font-size:13px}
+#bookList b{font-size:12px;color:var(--tone,#877b6e);font-weight:570}
+#bookList small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+#bookList [aria-current=page],#bookReader .bookJump.on{background:#ebdfd3;color:#63381f;font-weight:640}
+#bookDesk{grid-area:desk;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;position:relative;min-height:0;padding:12px;gap:8px}
+#plateFrame{position:relative;width:100%;height:100%;overflow:hidden;overflow:clip;user-select:none;-webkit-user-select:none;touch-action:none}
+#plateFrame.zoomed{cursor:grab}
+#plateFrame.zoomed:active{cursor:grabbing}
+#bookPaper{width:420mm;height:297mm;position:absolute;left:50%;top:50%;transform-origin:50% 50%;background:var(--paper);box-shadow:0 1px 9px #23170339}
+#bookScale{background:var(--paper);border-radius:12px;box-shadow:0 2px 6px #27130711}
+#bookScale #bookFit{min-width:64px;font-size:13px}
+#bookFoot{grid-area:foot;background:var(--head);border-top:var(--book-line);min-width:0;padding:10px 17px}
+#bookCodes,.bookActions{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin;overscroll-behavior:contain;white-space:nowrap}
+#bookCodes[hidden]{display:none}
+#bookCodes{padding-bottom:8px}
+#bookReader .bookCode{color:var(--tone);background:var(--paper);border:1px solid #0002;font-size:13px;font-weight:590;padding:0 11px;min-height:32px}
+#bookReader .bookCode.on{color:white;background:var(--tone);border-color:transparent}
+#bookDetails,.bookIdentity{display:flex;align-items:center;gap:12px;min-width:0}
+#bookDetails{justify-content:space-between;font-size:13px}
+.hintBook{color:#6b645c}
+.bookIdentity{font-size:14px;font-weight:610;gap:9px;line-height:1.45;flex:none;max-width:50%}
+#bookReader .bookIdentity .bookHere{color:white;min-height:34px;border-radius:7px;font-size:13px;line-height:1;padding:9px}
+.bookIdentity small{color:var(--muted);display:block;font-weight:450;font-size:12px}
+.bookActions button{font-size:13px;padding:0 11px;flex:none;background:#efede8}
+#bookReader .goPoint{background:#4d3930;color:white}
+#bookReader .goPano{background:#413f3a;color:white}
+@media(hover:hover){
+ #bookReader #bookList button:hover,#bookTop button:hover,#bookScale button:hover,#bookReader .bookCode:not(.on):hover{background:#dfdbd3}
+ .bookActions button:hover,#svcAlbum:hover,.plateEntry:hover{filter:brightness(.93)}
+}
+@media(max-width:1099px){
+ #bookDetails{flex-direction:column;align-items:stretch;gap:7px}
+ .bookIdentity{max-width:100%;font-size:13px}
+ .bookActions{gap:4px}
+ .bookActions button{font-size:12px;padding-inline:10px}
+ #bookFoot{padding:8px 12px}
+ #bookDesk{padding:6px;gap:5px}
+ #bookReader #bookTop{gap:8px;padding:6px 10px}
+ #bookHeading{font-size:13px}
+ #bookCategory{padding-left:9px}
+ #bookLabel{gap:8px}
+ .plateEntry span{display:none}
+ .plateEntry{min-height:32px;padding:0 7px}
+}
+@media(max-width:880px),(max-height:560px) and (orientation:landscape){
+ #bookReader[open]{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "desk" "foot"}
+ #bookToggle{display:flex}
+ #bookReader #bookTitle{display:none}
+ #bookDirectory,#bookShade{display:none}
+ #bookReader.showBookMenu #bookDirectory{display:flex;grid-area:2/1/4/2;justify-self:start;width:min(84%,334px);position:relative;z-index:3;box-shadow:4px 4px 20px #22180520}
+ #bookReader.showBookMenu #bookShade{display:block;grid-area:2/1/4/2;z-index:2;background:#2b24204a}
+ #bookFind{font-size:16px}
+ #bookReader #bookList button{min-height:44px}
+ #bookReader #bookList{padding-bottom:20vh}
+ #bookCategory{font-size:11px}
+ #bookDesk{padding:4px}
+ #bookCodes,.bookActions{scrollbar-width:none}
+ #bookReader .bookCode{min-height:34px}
+ #bookReader .bookActions button{min-height:40px}
+ .bookActions button{flex:1}
+ #svcAlbum{padding:0 9px;gap:4px;font-size:12px}
+}
+@media(max-width:600px){
+ #bookReader #bookTop{display:grid;grid-template-columns:auto 1fr auto;gap:5px 4px;justify-items:center;padding:5px 8px 8px}
+ #bookLabel{order:4;grid-column:1/-1;max-width:100%;padding:0 5px;gap:7px}
+ #bookCategory{border:none;padding:0}
+ #bookReader #bookTop button{min-height:41px}
+ .bookTurn{gap:2px}
+ #bookReader #bookClose{justify-self:end}
+ .bookIdentity>div{flex:1}
+ .bookIdentity small{font-size:11px}
+ #bookDetails{gap:5px}
+ .bookActions button{padding-inline:8px}
+ .bookActions button .ico{display:none}
+ #bookFoot{padding:8px 9px}
+ #bookDesk{padding:1px 0 8px}
+ .hintBook{font-size:12px;line-height:1.5}
+ #bookScale{margin-bottom:4px}
+ #bookReader #bookScale button{min-height:42px;min-width:49px}
+ #svcAlbum span,#svcPath span{display:none}
+ #svcAlbum,#svcPath{padding:0 8px;min-height:39px;min-width:36px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #bookReader #bookTop{padding:2px 9px}
+ #bookDesk{padding:0}
+ #bookScale{position:absolute;right:8px;bottom:6px;flex-direction:column;gap:0}
+ #bookReader #bookScale button{min-height:32px;padding:0 4px;min-width:43px;font-size:11px}
+ #bookDetails{flex-direction:row;align-items:center;font-size:11px}
+ #bookFoot{padding:4px 7px}
+ #bookReader .bookCode{min-height:30px;font-size:12px}
+ #bookCodes{padding-bottom:4px}
+ #bookReader .bookActions button{min-height:33px;font-size:12px;padding-inline:7px}
+ .bookIdentity{max-width:42%;font-size:12px}
+ .bookIdentity small{font-size:10px}
+ .bookActions button .ico{display:none}
+ #svcAlbum{min-height:30px}
+}

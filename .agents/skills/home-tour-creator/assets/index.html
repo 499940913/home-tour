@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>看房</title>
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+<main id="stage">
+<canvas id="view"></canvas>
+<img id="photo" alt="透视渲染" hidden>
+<div id="markers"></div>
+</main>
+<header>
+<div id="name"><small id="title"></small><strong id="room"></strong></div>
+<nav id="modes" aria-label="视图"></nav>
+<div id="actions">
+<select id="state" aria-label="方案与光照"></select>
+<button id="ruler">量尺寸</button>
+<button id="mep">水电</button>
+</div>
+</header>
+<aside id="sheet" hidden>
+<button id="close">关闭</button>
+<h2></h2>
+<p></p>
+<img alt="点位图页" hidden>
+<button id="visit">到现场</button>
+</aside>
+<div id="status" role="status"></div>
+<footer><button id="prev" aria-label="上一机位">‹</button><select id="station" aria-label="全部视点"></select><button id="next" aria-label="下一机位">›</button></footer>
+<script id="project" type="application/json">__TOUR_DATA__</script>
+<script src="three.min.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

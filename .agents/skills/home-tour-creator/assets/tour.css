@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:#fff;--panel:#211d19ed;--accent:#f4d5aa}
+body{margin:0;overflow:hidden;background:#e8e2d8}
+[hidden]{display:none!important}
+#stage,#view,#markers,#photo{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+#photo{object-fit:contain;background:#201d19;cursor:zoom-in}
+#view{cursor:grab}
+header,footer,#actions,nav{display:flex;gap:5px;align-items:center;justify-content:center}
+header,footer,#status,#sheet{position:fixed;z-index:2}
+header{inset:18px 20px auto;justify-content:space-between;pointer-events:none}
+button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;border-radius:10px;padding:10px 13px;white-space:nowrap;min-height:40px}
+button:hover,select:hover{background:#ffffff26}
+option{background:#211d19}
+#name,#actions,nav,footer,#sheet,#status:not(:empty){background:var(--panel);border:1px solid #ffffff19;box-shadow:0 4px 20px #28160723;border-radius:14px;padding:4px;font-size:14px;backdrop-filter:blur(15px)}
+header>*,#markers>button{pointer-events:auto}
+#name{padding:8px 16px}
+#title{display:block;color:var(--accent);margin-bottom:2px}
+#actions select{max-width:28vw}
+footer,#status{left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom))}
+#status:not(:empty){bottom:82px;padding:8px 15px;max-width:90%;width:max-content;pointer-events:none}
+#station{min-width:152px;text-align:center}
+#prev,#next{font-size:21px;padding:5px 16px}
+[aria-pressed=true]{color:#2a211c;background:#fbf4e8!important}
+#markers{pointer-events:none}
+#markers button{position:absolute;transform:translate(-50%,-50%);background:var(--panel);border:1px solid #ffffffc2;box-shadow:0 3px 12px #24180833;border-radius:32px;font-size:13px}
+#markers button[data-point]{background:#7d4327}
+#markers i{display:inline-block;font-style:normal;color:var(--accent);font-weight:700;margin-right:6px}
+#markers button:hover{background:#815438}
+#sheet{right:20px;top:94px;padding:16px;width:min(420px,93vw);max-height:68vh;overflow:auto}
+#sheet img{width:100%}
+#sheet h2{margin:4px 0;font-size:17px}
+#sheet p{line-height:1.65}
+#close{float:right}
+#visit{color:var(--accent)}
+@media(max-width:920px){
+ header{flex-wrap:wrap;inset:10px 10px auto}
+ #name{max-width:40%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+ #actions select{max-width:25vw}
+ nav{order:3;margin:0 auto}
+ #actions button,select,nav button{padding-inline:8px}
+ #sheet{top:124px;right:10px}
+ #markers button{font-size:12px;padding-inline:9px}
+}
+@media(max-width:520px){
+ header{gap:8px}
+ #name{font-size:12px;padding:6px 9px}
+ #actions{font-size:12px}
+ #actions select{max-width:21vw}
+ #actions button{padding-inline:6px}
+ nav{width:100%}
+ nav button{flex:1}
+}

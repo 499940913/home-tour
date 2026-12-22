@@ -1,0 +1,4 @@
+interface:
+  display_name: "Home Tour Creator"
+  short_description: "从参考图、视频和 CAD 构建同源的全景、三维与精渲看房应用"
+  default_prompt: "使用 $home-tour-creator 根据我的户型图、参考素材和风格要求生成可交互看房网页，并核对各视图的一致性。"

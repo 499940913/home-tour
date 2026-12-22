@@ -1,0 +1,4 @@
+# Tested with CPython 3.13. Blender CLI users can install just NumPy and Pillow for verify.py.
+bpy==5.2.2
+numpy>=1.26
+Pillow>=10

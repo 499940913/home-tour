@@ -1,6 +1,16 @@
 # Home Tour Creator
 
-从户型图、CAD、参考图片和视频制作同一模型驱动的交互看房网页。仓库保留可复用代码、工具说明和一组小型 JSON 示例。真实住宅资料与成片独立保管。
+从户型图、CAD、实拍视频和风格参考生成单页看房应用。全景、独立精渲、3D 漫游、鸟瞰和平面图共用一套住宅模型与机位数据。
+
+[技能使用指南](.agents/skills/home-tour-creator/README.md) · [建模与核验](.agents/skills/home-tour-creator/references/authoring.md) · [交互框架](.agents/skills/home-tour-creator/references/framework.md) · [MIT License](LICENSE)
+
+## 项目效果图
+
+| 客厅 · 12:00 | 餐厨 · 20:00 |
+|:---:|:---:|
+| [![客厅日景，落地窗与浅色沙发](.agents/skills/home-tour-creator/assets/previews/living-day.webp)](.agents/skills/home-tour-creator/assets/previews/living-day.webp) | [![餐厨夜景，岛台与餐桌吊灯](.agents/skills/home-tour-creator/assets/previews/dining-night.webp)](.agents/skills/home-tour-creator/assets/previews/dining-night.webp) |
+
+两张图来自同一住宅项目的独立透视渲染，点击可放大。仓库只保留这两张预览和小型 JSON 示例，完整项目、模型和批量成片独立保管。
 
 ## 在 Codex 里使用
 
@@ -36,3 +46,7 @@ node "$skill/scripts/smoke.mjs" .local/studio/site phone
 [完整交互框架](.agents/skills/home-tour-creator/references/framework.md) 保留现有系统的 26 个模块，可从已有应用数据重组入口。该框架读取项目专有 DB。新项目的通用配置示例见 [shell.json](.agents/skills/home-tour-creator/references/shell.json) 和 [tour.json](.agents/skills/home-tour-creator/references/tour.json)。
 
 仓库无需 Git LFS。请将模型、户型图、个人参考资料和部署目录放在仓库外或 `.local/`。新建输出目录复测，避免旧图进入交付包。
+
+## 许可
+
+本项目采用 [MIT License](LICENSE)。Three.js 保留[原作者许可](.agents/skills/home-tour-creator/assets/THREE-LICENSE.txt)。

@@ -42,3 +42,6 @@ __pycache__/
 .DS_Store
 ._*
 Thumbs.db
+# Only the two README previews are tracked.
+!/.agents/skills/home-tour-creator/assets/previews/living-day.webp
+!/.agents/skills/home-tour-creator/assets/previews/dining-night.webp

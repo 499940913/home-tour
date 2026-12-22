@@ -1,5 +1,6 @@
 ---
 name: home-tour-creator
+license: MIT
 description: 从住宅 CAD、DXF、结构或户型 PDF、平面图、实拍照片、装修参考视频与风格要求制作或维护可交互的看房 Web App。适用于 home tour、全景漫游、同源 3D 与户型图、独立静态精渲、按时段开关灯、联动机位、量尺、水电图册、离线打包及跨视图 1:1 几何一致性核验。
 ---
 

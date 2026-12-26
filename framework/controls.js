@@ -277,8 +277,15 @@ function placeHotspots(){
   const x=Math.round((p.x+1)*width*.5),y=Math.round((1-p.y)*height*.5);
   if(p.z<0||p.z>1||x<0||x>width||y<top||y>bottom){b.hidden=true;continue}
   b.hidden=false;
-  const w=b.offsetWidth/2+4,h=b.offsetHeight/2+3;
-  b.hidden=x<w+3||x>width-w-3||y<top+h||y>bottom-h||obstacles.some(r=>x+w>r.left&&x-w<r.right&&y+h>r.top&&y-h<r.bottom);
+  // If labels crowd together, keep the number at its actual projection.
+  b.classList.remove('numberOnly');
+  let w=b.offsetWidth/2+4,h=b.offsetHeight/2+3;
+  const blocked=()=>x<w+3||x>width-w-3||y<top+h||y>bottom-h||obstacles.some(r=>x+w>r.left&&x-w<r.right&&y+h>r.top&&y-h<r.bottom);
+  if(b.dataset.station&&w>26&&blocked()){
+   b.classList.add('numberOnly');
+   w=b.offsetWidth/2+4;h=b.offsetHeight/2+3
+  }
+  b.hidden=blocked();
   if(!b.hidden){
    obstacles.push({left:x-w,right:x+w,top:y-h,bottom:y+h});if(b.dataset.station)shown++;
    b.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
@@ -318,7 +325,8 @@ function alterZoom(f,dot){
   trimPan();placePhotos()
  }else if(state.mode==='mep')zoomSystems(f,dot);
  else if(state.mode==='bird'){bird.r=clamp(bird.r/f,3.45,25);queueFrame()}
- else{pose.vfov=clamp(pose.vfov/f,25,109);queueFrame()}
+ else if(deviceDock||activeReserve||inspectDoor){pose.vfov=clamp(pose.vfov/f,25,109);queueFrame()}
+ else{viewZoom=clamp(viewZoom*f,minViewZoom(sceneAspect()),3.25);queueFrame()}
 }
 function trimPan(p=$('after')){
  let w=p.firstElementChild.clientWidth*zoom,h=p.firstElementChild.clientHeight*zoom;
@@ -394,6 +402,11 @@ function gestures(node){
 function downloadResource(k,title){
  if(!k)return;
  if(k.startsWith('stills/'))return saveAs(k,title+'.jpg');
+ if(DB.localAssets?.[k]==='js'){
+  return gpuAsset(k).then(url=>{
+   try{saveAs(url,title+'.jpg')}finally{closeAsset(k)}
+  },e=>toast(e.message))
+ }
  if(DB.localAssets)return saveAs(asset(k),title+'.'+DB.localAssets[k]);
  let ext=DB.offline?$('A'+k).dataset.mime.split('/')[1]:k.split('.').pop();
  saveAs(asset(k),title+'.'+(ext==='jpeg'?'jpg':ext))

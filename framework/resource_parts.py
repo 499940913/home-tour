@@ -17,17 +17,23 @@ def sections(db,folder):
    if 'html' in p:emit('plate'+str(p['page']),p.pop('html'))
  if 'sunmap' in db:emit('sunplan',{k:db.pop(k) for k in ('sunmap','sunplus') if k in db})
  db['parts']=index
-def local(db,folder,items):
+def local(db,folder,items,*,panorama_scripts=False):
  pool=folder/'viewer';pool.mkdir(exist_ok=True)
- needed=set(db.get('textures',{}).values())|set(db.get('light',{}).values())|set(db.get('circuits',{}).values())|{v for k,v in db['frames'].items() if '-P' in k}
+ spheres={v for k,v in db['frames'].items() if '-P' in k}
+ needed=set(db.get('textures',{}).values())|set(db.get('light',{}).values())|set(db.get('circuits',{}).values())|spheres
  files={}
  for key,mime,data in items:
   ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','application/octet-stream':'bin'}[mime]
   assert hashlib.sha256(data).hexdigest()[:24]==key
+  # Offline WebGL needs a local script. Save its original JPEG via the
+  # same object URL, avoiding a second copy of every 360° image.
+  if panorama_scripts and key in spheres:
+   assert mime=='image/jpeg'
+   ext='js'
   files[key]=ext
   if ext=='bin' or key in needed:
    put(pool/(key+'.js'),b'acceptLocal("'+key.encode()+b'","'+mime.encode()+b'","'+base64.b64encode(data)+b'");')
-  if ext!='bin':put(pool/(key+'.'+ext),data)
+  if ext not in ('bin','js'):put(pool/(key+'.'+ext),data)
  assert needed<=files.keys()
  db['localAssets']=files
 def sources(files):

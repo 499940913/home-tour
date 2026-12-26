@@ -496,7 +496,7 @@ function fillSolar(root){
  }
  lightingLink(root);
  rule(root,'日照依据');
- note(root,'日照参考 · 立面与朝向');
+ note(root,'小鸡选房 · 杭州阅仕府 · 16 号楼 11 层 03 户');
  metric(root,[['大寒 · 北京时间',sol.clock],['小程序标注时长','4.6 小时'],['太阳方位角',sol.az.toFixed(1)+'°'],['太阳高度角',sol.alt.toFixed(1)+'°']]);
  row(root,'查看室内日光落点','sun',()=>openPanel('sunplan'),'08:00 – 16:00');
  const pic=el('div');
@@ -539,11 +539,15 @@ function fillInfo(root){
   row(root,'查看可用成片','photo',()=>openPanel('prints'))
  }else if(body.dataset.method==='cycles'){
   const photo=s.mode==='photo'&&lastRender?.file;
-  note(root,(photo?'透视相机独立出图。':'360° 全景相机独立出图。')+'两台相机共用同一份 Blender 模型和机位。'+(DB.offline?'离线版使用压缩图片。':'这里保留 Cycles 渲染原图。'));
+  note(root,(photo?'透视相机独立出图。':'360° 全景相机独立出图。')+'两台相机共用同一份 Blender 模型和机位。'+(DB.offline&&(photo||DB.localAssets?.[q]!=='js')?'离线版使用压缩图片。':'这里保留 Cycles 渲染原图。'));
   if(photo){
    const im=lastRender.node;
    metric(root,[['显示文件',im.naturalWidth+' × '+im.naturalHeight],['镜头',lastRender.framing?.low?'俯看':lastRender.framing?'相近构图':'标准透视']]);
    row(root,'保存当前透视图','save',()=>downloadResource(photo,describe(s)+' 透视图'),DB.offline?'离线图':'原图');
+  }
+  if(activeView==='sphere'&&engine?.panTexture?.image){
+   const im=engine.panTexture.image;
+   metric(root,[['全景展开图',im.width+' × '+im.height]])
   }
   if(activeView==='sphere'&&q)row(root,'保存 360° 展开图','save',()=>downloadResource(q,describe(s)+' 全景'))
  }else if(body.dataset.method==='past')note(root,'这是之前保留的实景图，仅用于方案对照。历史图片保留原有构图和设计。');

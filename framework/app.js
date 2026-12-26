@@ -60,23 +60,30 @@ function setDoorAngle(low){
  if(state.mode==='live')boxes=boundsFor(state);
  refresh();syncFilm(true)
 }
+let viewZoom=1;
 function resetPose(){
+ viewZoom=1;
  inspectDoor=false;
  pose=stationPose(state);moved=false;alternate=false;
  Object.assign(bird,{x:4.95,z:5.12,h:.6,r:13.7,yaw:-19,pitch:-62,vfov:54});
  resetCrop()
 }
-// A station is measured on a 3:2 gate. During free viewing, keep the
-// horizontal angle within that gate even on a very wide screen. Use the
-// actual canvas ratio, so rotating a phone never accumulates angle changes.
 function sceneAspect(){
  const space=$('space');
  return (space.clientWidth||innerWidth)/(space.clientHeight||innerHeight)
 }
 function horizontalAngle(p,a){return 2*Math.atan(Math.tan(p.vfov*rad/2)*a)/rad}
+// Hold a 108° diagonal across portrait and landscape. Limit the long edge
+// to 110° on zoom-out, and keep explicit cabinet close-ups on their own lens.
+const halfDiagonal=Math.tan(54*rad);
+function minViewZoom(a){
+ return halfDiagonal*Math.max(1,a)/(Math.hypot(1,a)*Math.tan(55*rad))
+}
 function framedPose(p,a){
- const ratio=Math.min(1.22,1.5/a);
- return {...p,vfov:2*Math.atan(Math.tan(p.vfov*rad/2)*ratio)/rad}
+ const halfHeight=inspectDoor
+  ?Math.tan(p.vfov*rad/2)*Math.min(1.22,1.5/a)
+  :halfDiagonal/(Math.hypot(1,a)*Math.max(viewZoom,minViewZoom(a)));
+ return {...p,vfov:2*Math.atan(halfHeight)/rad}
 }
 function livePose(a=sceneAspect()){
  if(state.mode!=='bird')return deviceDock||activeReserve?pose:framedPose(pose,a);
@@ -366,6 +373,7 @@ function setMode(m){
  clearReserve();
  if(from==='mep')leaveSystems();
  syncStation(from,m);
+ if(m==='pano'&&from!=='pano')viewZoom=1;
  state.mode=m;
  if(m!=='photo'){pastKey=extraPlan='';proof=false};
  if(m==='photo'&&from!=='photo')resetCrop();

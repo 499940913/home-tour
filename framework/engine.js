@@ -34,7 +34,28 @@ class TourEngine{
    side:T.BackSide,depthWrite:false,
    uniforms:{map:u(null),turn:u(0)},
    vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);}',
-   fragmentShader:'varying vec3 dir;uniform sampler2D map;uniform float turn;void main(){vec3 n=normalize(dir);vec2 q=vec2(.5+atan(n.x,-n.z)*.15915494309-turn,.5+asin(clamp(n.y,-1.,1.))*.31830988618);vec2 dx=dFdx(q),dy=dFdy(q);dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);gl_FragColor=vec4(textureGrad(map,q,dx,dy).rgb,1.);}'
+   fragmentShader:`varying vec3 dir;
+uniform sampler2D map;
+uniform float turn;
+void main(){
+ vec3 n=normalize(dir);
+ vec2 q=vec2(.5+atan(n.x,-n.z)*.15915494309-turn,.5+asin(clamp(n.y,-1.,1.))*.31830988618);
+ vec2 dx=dFdx(q),dy=dFdy(q);
+ // Use the short derivative across the equirectangular seam.
+ dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
+ vec3 color=textureGrad(map,q,dx,dy).rgb;
+ vec2 size=vec2(textureSize(map,0));
+ float footprint=max(length(dx*size),length(dy*size));
+ // Restore a little local contrast only when interpolating enlarged texels.
+ float amount=.32*(1.-smoothstep(.6,1.,footprint));
+ if(amount>0.){
+  vec2 x=vec2(1./size.x,0.),y=vec2(0.,1./size.y);
+  vec3 mean=.25*(textureGrad(map,q+x,dx,dy).rgb+textureGrad(map,q-x,dx,dy).rgb
+                +textureGrad(map,q+y,dx,dy).rgb+textureGrad(map,q-y,dx,dy).rgb);
+  color+=clamp((color-mean)*amount,vec3(-.024),vec3(.024));
+ }
+ gl_FragColor=vec4(color,1.);
+}`
   });
   this.panoScene.add(new T.Mesh(new T.SphereGeometry(9,64,40),this.panoShader));
   this.panoScene.children[0].frustumCulled=false;

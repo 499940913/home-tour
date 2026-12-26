@@ -260,6 +260,8 @@ body[data-sheet=dimensions] #measureLens,.measureActive #measureLens,#mobileRule
 
 /* Position and orientation come from the same camera as the room view. */
 #tags{z-index:2;pointer-events:none}
+#tags .hot.numberOnly{min-width:38px;padding:5px;justify-content:center}
+#tags .hot.numberOnly span{display:none}
 #tags .hot{min-height:38px;box-shadow:0 2px 10px #24160844;color:#fff;font-size:13px}
 #tags .hot i,.tourNear i{font-size:12px;font-weight:650;font-style:normal;color:#231e18;background:#faf7ee;display:grid;place-items:center;width:25px;height:25px;border-radius:50%}
 .tourPad{position:absolute;left:var(--left);display:flex;align-items:start;flex-direction:column;gap:7px;max-width:calc(100% - var(--left) - var(--right) - 52px);pointer-events:none}

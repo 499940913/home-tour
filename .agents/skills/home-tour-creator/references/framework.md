@@ -21,8 +21,10 @@ python framework/assemble.py /path/to/site/index.html /path/to/site/review.html
 | `controls.js`、`plan.js`、`registration.js` | 房间连通图、平面投影、视锥、触屏、按键、摇杆、临时视点和开合热点。开合用实物铰链轴和净空。 |
 | `film.js`、`panels.js`、`sectionview.js` | 视口内懒加载缩略图，锁定同一镜头做逐时和配色对比，切换状态不丢视点。 |
 | `dimensions.js`、`caliper.js`、`systems.js`、`album.js` | 同页量尺，模型拾取和剖面，水电点位、图册、定位返回。 |
-| `resource_parts.py` | 图册和日照拆分到哈希命名的脚本，离线二进制包装。打包后验证引用闭合和站点断网行为。 |
+| `resource_parts.py` | 图册和日照拆分到哈希命名的脚本。离线全景用 `local(..., panorama_scripts=True)`，按完整渲染编号传入与网页相同的 JPEG，保存展开图时复用脚本内的原图。 |
 | `joinery.js`、`entrywall.js`、`hingeline.js`、`corner.js`、`courses.js`、`vanity.js`、`laundry.js` | 原项目的设备、收纳、动线与检修交互。按新项目的部件图和机构重做数据。 |
+
+全景和 3D 漫游按画布比例计算视角，默认对角视角为 108°。进入全景、换机位、复位时重置缩放。同一机位换时段、开关灯和切换配色时保留缩放。静态图沿用拍摄影机的原始构图。核对时用同一机位和朝向，并检查手机横竖屏、桌面宽屏及全景与 3D 往返。离线版需比对全景脚本中的 JPEG 与网页原图是否逐字节相同。
 | `sunplan.js`、`luminaires.js`、`finishes.js` | 逐时日照、灯位和选材对照，基于项目地点和实际状态重新计算。 |
 
 ## 交付检查

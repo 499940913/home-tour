@@ -45,7 +45,7 @@ const modeButtons = Object.entries(names).map(([id, label]) => {
 options('station', db.stations, id => go(id));
 options('state', db.states, id => {
   state = db.states.find(item => item.id === id);
-  show();
+  show(mode !== 'pano' && mode !== 'live');
 });
 $('state').hidden = db.states.length === 1;
 $('mep').hidden = !db.services.length;
@@ -85,8 +85,9 @@ function changeMode(target) {
   if (target === 'still' || mode === 'still') resetPose();
   if (target === 'pano') eye = world(station.at);
   services = false;
+  const sameView = mode === 'pano' && target === 'live';
   mode = target;
-  show();
+  show(!sameView);
 }
 function step(delta) {
   const count = db.stations.length;
@@ -179,15 +180,37 @@ const ball = new THREE.Mesh(new THREE.SphereGeometry(10,64,32), new THREE.Shader
   side: THREE.BackSide,
   uniforms: {photo:{value:null}},
   vertexShader: 'varying vec3 d; void main(){ d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader: 'uniform sampler2D photo; varying vec3 d; void main(){vec3 v=normalize(d);vec2 uv=vec2(0.5+atan(v.x,-v.z)/6.28318530718,0.5+asin(clamp(v.y,-1.,1.))/3.14159265359);gl_FragColor=texture2D(photo,uv);}'
+  fragmentShader: renderer.capabilities.isWebGL2 ? `varying vec3 d;
+uniform sampler2D photo;
+void main(){
+ vec3 n=normalize(d);
+ vec2 q=vec2(.5+atan(n.x,-n.z)*.15915494309,.5+asin(clamp(n.y,-1.,1.))*.31830988618);
+ vec2 dx=dFdx(q),dy=dFdy(q);
+ // Use the short derivative across the equirectangular seam.
+ dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);
+ vec3 color=textureGrad(photo,q,dx,dy).rgb;
+ vec2 size=vec2(textureSize(photo,0));
+ float footprint=max(length(dx*size),length(dy*size));
+ // Restore a little local contrast only when interpolating enlarged texels.
+ float amount=.32*(1.-smoothstep(.6,1.,footprint));
+ if(amount>0.){
+  vec2 x=vec2(1./size.x,0.),y=vec2(0.,1./size.y);
+  vec3 mean=.25*(textureGrad(photo,q+x,dx,dy).rgb+textureGrad(photo,q-x,dx,dy).rgb
+                +textureGrad(photo,q+y,dx,dy).rgb+textureGrad(photo,q-y,dx,dy).rgb);
+  color+=clamp((color-mean)*amount,vec3(-.024),vec3(.024));
+ }
+ gl_FragColor=vec4(color,1.);
+}
+` :
+    'uniform sampler2D photo; varying vec3 d; void main(){vec3 v=normalize(d);vec2 uv=vec2(0.5+atan(v.x,-v.z)/6.28318530718,0.5+asin(clamp(v.y,-1.,1.))/3.14159265359);gl_FragColor=texture2D(photo,uv);}'
 }));
 scene.add(ball);
-async function show() {
+async function show(resetZoom = true) {
   const token = ++serial;
   const item = state;
   const pair = state.shots[station.id];
   ready = false;
-  scale = 1;
+  if (resetZoom) scale = 1;
   measuring = false;
   first = null;
   directions.clear();
@@ -236,6 +259,10 @@ async function show() {
   }
 }
 let azimuth = 0.36, elevation = 1.04;
+// The still uses station.hfov. Free viewing keeps a constant diagonal on rotation.
+const halfDiagonal = Math.tan(54 * radians);
+const minZoom = aspect => halfDiagonal * Math.max(1, aspect) /
+  (Math.hypot(1, aspect) * Math.tan(55 * radians));
 function aim() {
   const aspect = innerWidth / innerHeight;
   if (isOverview()) {
@@ -253,8 +280,8 @@ function aim() {
     mesh.material.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0,-1,0), db.cut/1000)];
   } else {
     if (mesh) mesh.material.clippingPlanes = [];
-    const vertical = 2 * Math.atan(Math.tan(station.hfov * radians / 2) / aspect) / radians;
-    camera = new THREE.PerspectiveCamera(clamp(vertical / scale, 23, 105), aspect, 0.01, 3500);
+    const halfHeight = halfDiagonal / (Math.hypot(1, aspect) * Math.max(scale, minZoom(aspect)));
+    camera = new THREE.PerspectiveCamera(2 * Math.atan(halfHeight) / radians, aspect, 0.01, 3500);
     camera.position.copy(eye);
     camera.rotation.set(pitch*radians, -yaw*radians, 0, 'YXZ');
     ball.position.copy(eye);
@@ -401,7 +428,9 @@ stage.onpointerup = e => {
 };
 stage.onwheel = e => {
   e.preventDefault();
-  scale = clamp(scale * Math.exp(-e.deltaY*0.001), mode==='still'?1:0.5, 4);
+  const free = mode === 'pano' || mode === 'live';
+  scale = clamp(scale * Math.exp(-e.deltaY*0.001),
+    free ? minZoom(innerWidth / innerHeight) : mode === 'still' ? 1 : 0.5, free ? 3.25 : 4);
   draw();
 };
 function walk(now) {
